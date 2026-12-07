@@ -45,7 +45,7 @@ def setup(bot):
 
                 if "404" in error_text or "notFound" in error_text:
                     await ctx.channel.send(
-                        "The Valheim server instance doesn't currently exist. "
+                        "The Valheim server instance no longer exists."
                         "It may still be pending deployment."
                     )
                     return
@@ -139,7 +139,7 @@ def setup(bot):
 
     @bot.command(name="valheim-down")
     async def valheim_down(ctx):
-        await ctx.channel.send("The Valheim server is currently shutting down!")
+        await ctx.channel.send("The Valheim server no longer exists.")
 
         try:
             # Cancel the usage timer before manually stopping the VM.
@@ -157,7 +157,7 @@ def setup(bot):
                 error_text = str(exc)
 
                 if "404" in error_text or "notFound" in error_text:
-                    await ctx.channel.send("The Valheim server instance doesn't exist.")
+                    await ctx.channel.send("The Valheim server instance no longer exists.")
                     return
 
                 raise
@@ -216,7 +216,7 @@ def setup(bot):
             instance = await asyncio.to_thread(get_instance, service)
 
             if instance.get("status") != "RUNNING":
-                await ctx.send("The Valheim server is not running.")
+                await ctx.send("The Valheim server no longer exists.")
                 return
 
             server_ip = get_external_ip(instance)

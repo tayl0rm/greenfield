@@ -10,7 +10,3 @@ Mr Greenfield is a Python-based Discord bot that allows members of a Discord ser
 
 Currently, Mr Greenfield can only spin up dedicated Valheim servers, but more games will be added in the future.
 
-## Game Servers
-### Valheim
-
-### Minecraft - Provisional
