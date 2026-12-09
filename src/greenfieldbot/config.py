@@ -31,6 +31,11 @@ class Config:
         "dragonwilds-server-password",
     )
 
+    discord_bot_secret = os.getenv(
+        "DISCORD_BOT_SECRET",
+        "DISCORD_TOKEN",
+    )
+
     @classmethod
     def validate(cls):
         required = {

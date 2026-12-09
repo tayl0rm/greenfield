@@ -27,3 +27,6 @@ def get_valheim_password():
 
 def get_dragonwilds_password():
     return get_secret(Config.dragonwilds_password_secret)
+
+def get_discord_bot_token():
+    return get_secret(Config.discord_bot_secret)
