@@ -1,7 +1,7 @@
 import discord
 from discord.ext import commands
 
-from greenfieldbot.commands import valheim
+from greenfieldbot.commands import dragonwilds, valheim
 
 
 def create_bot():
@@ -13,5 +13,6 @@ def create_bot():
     )
 
     valheim.setup(bot)
+    dragonwilds.setup(bot)
 
     return bot

@@ -1,3 +1,4 @@
+
 import os
 
 
@@ -6,7 +7,15 @@ class Config:
 
     gcp_project = os.getenv("GCP_PROJECT")
     gcp_zone = os.getenv("GCP_ZONE")
-    gcp_instance = os.getenv("GCP_INSTANCE")
+
+    # Dragonwilds is the currently deployed server.
+    dragonwilds_instance = os.getenv(
+        "DRAGONWILDS_INSTANCE",
+        "dragonwilds-server",
+    )
+
+    # Optional: configure this when a Valheim server is deployed again.
+    valheim_instance = os.getenv("VALHEIM_INSTANCE")
 
     gcp_credentials_file = os.getenv(
         "GOOGLE_APPLICATION_CREDENTIALS",
@@ -18,13 +27,18 @@ class Config:
         "valheim-server-password",
     )
 
+    dragonwilds_password_secret = os.getenv(
+    "DRAGONWILDS_PASSWORD_SECRET",
+    "dragonwilds-server-password",
+    )
+
     @classmethod
     def validate(cls):
         required = {
             "DISCORD_BOT": cls.discord_bot,
             "GCP_PROJECT": cls.gcp_project,
             "GCP_ZONE": cls.gcp_zone,
-            "GCP_INSTANCE": cls.gcp_instance,
+            "DRAGONWILDS_INSTANCE": cls.dragonwilds_instance,
         }
 
         missing = [name for name, value in required.items() if not value]

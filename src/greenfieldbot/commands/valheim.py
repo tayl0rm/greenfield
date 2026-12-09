@@ -1,6 +1,8 @@
+
 import asyncio
 import logging
 
+from greenfieldbot.config import Config
 from greenfieldbot.gcp.compute import (
     get_compute_service,
     get_external_ip,
@@ -16,6 +18,16 @@ logger = logging.getLogger(__name__)
 
 
 def setup(bot):
+    async def require_valheim_instance(ctx):
+        if not Config.valheim_instance:
+            await ctx.send(
+                "The Valheim server is currently unavailable. "
+                "Its VM has not been configured."
+            )
+            return False
+
+        return True
+
     def ensure_monitor(channel_id: int):
         """Ensure one usage monitor is running."""
         monitor = getattr(bot, "valheim_monitor", None)
@@ -31,6 +43,9 @@ def setup(bot):
 
     @bot.command(name="valheim-up")
     async def valheim_up(ctx):
+        if not await require_valheim_instance(ctx):
+            return
+
         await ctx.channel.send(
             "The Valheim server is in the process of starting up, Ol'bean!"
         )
@@ -45,7 +60,7 @@ def setup(bot):
 
                 if "404" in error_text or "notFound" in error_text:
                     await ctx.channel.send(
-                        "The Valheim server instance no longer exists."
+                        "The Valheim server instance no longer exists. "
                         "It may still be pending deployment."
                     )
                     return
@@ -139,7 +154,12 @@ def setup(bot):
 
     @bot.command(name="valheim-down")
     async def valheim_down(ctx):
-        await ctx.channel.send("The Valheim server no longer exists.")
+        if not await require_valheim_instance(ctx):
+            return
+
+        await ctx.channel.send(
+            "Checking the Valheim server before requesting shutdown..."
+        )
 
         try:
             # Cancel the usage timer before manually stopping the VM.
@@ -157,7 +177,9 @@ def setup(bot):
                 error_text = str(exc)
 
                 if "404" in error_text or "notFound" in error_text:
-                    await ctx.channel.send("The Valheim server instance no longer exists.")
+                    await ctx.channel.send(
+                        "The Valheim server instance no longer exists."
+                    )
                     return
 
                 raise
@@ -211,12 +233,15 @@ def setup(bot):
     @bot.command(name="player")
     async def player(ctx):
         """Manually query the current Valheim player count."""
+        if not await require_valheim_instance(ctx):
+            return
+
         try:
             service = await asyncio.to_thread(get_compute_service)
             instance = await asyncio.to_thread(get_instance, service)
 
             if instance.get("status") != "RUNNING":
-                await ctx.send("The Valheim server no longer exists.")
+                await ctx.send("The Valheim server is not running.")
                 return
 
             server_ip = get_external_ip(instance)
@@ -240,10 +265,13 @@ def setup(bot):
 
             if count == 0:
                 await ctx.send(
-                    f"**Valheim players online: {count}/{maximum}**\nNobody is online."
+                    f"**Valheim players online: {count}/{maximum}**\n"
+                    "Nobody is online."
                 )
             else:
-                await ctx.send(f"**Valheim players online: {count}/{maximum}**")
+                await ctx.send(
+                    f"**Valheim players online: {count}/{maximum}**"
+                )
 
         except Exception:
             logger.exception("Failed to query Valheim player count")

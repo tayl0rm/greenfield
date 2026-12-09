@@ -1,3 +1,4 @@
+
 from google.oauth2 import service_account
 from googleapiclient import discovery
 
@@ -20,37 +21,56 @@ def get_compute_service():
     )
 
 
-def get_instance(service):
+def resolve_instance_name(instance_name=None):
+    if instance_name is not None:
+        return instance_name
+
+    if not Config.valheim_instance:
+        raise ValueError(
+            "Valheim is not configured. Set VALHEIM_INSTANCE when a "
+            "Valheim server is deployed."
+        )
+
+    return Config.valheim_instance
+
+
+def get_instance(service, instance_name=None):
+    instance_name = resolve_instance_name(instance_name)
+
     return (
         service.instances()
         .get(
             project=Config.gcp_project,
             zone=Config.gcp_zone,
-            instance=Config.gcp_instance,
+            instance=instance_name,
         )
         .execute()
     )
 
 
-def start_instance(service):
+def start_instance(service, instance_name=None):
+    instance_name = resolve_instance_name(instance_name)
+
     return (
         service.instances()
         .start(
             project=Config.gcp_project,
             zone=Config.gcp_zone,
-            instance=Config.gcp_instance,
+            instance=instance_name,
         )
         .execute()
     )
 
 
-def stop_instance(service):
+def stop_instance(service, instance_name=None):
+    instance_name = resolve_instance_name(instance_name)
+
     return (
         service.instances()
         .stop(
             project=Config.gcp_project,
             zone=Config.gcp_zone,
-            instance=Config.gcp_instance,
+            instance=instance_name,
         )
         .execute()
     )
