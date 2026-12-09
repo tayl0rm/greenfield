@@ -1,4 +1,3 @@
-
 import os
 
 
@@ -28,8 +27,8 @@ class Config:
     )
 
     dragonwilds_password_secret = os.getenv(
-    "DRAGONWILDS_PASSWORD_SECRET",
-    "dragonwilds-server-password",
+        "DRAGONWILDS_PASSWORD_SECRET",
+        "dragonwilds-server-password",
     )
 
     @classmethod

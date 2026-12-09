@@ -1,4 +1,3 @@
-
 import asyncio
 import logging
 
@@ -265,13 +264,10 @@ def setup(bot):
 
             if count == 0:
                 await ctx.send(
-                    f"**Valheim players online: {count}/{maximum}**\n"
-                    "Nobody is online."
+                    f"**Valheim players online: {count}/{maximum}**\nNobody is online."
                 )
             else:
-                await ctx.send(
-                    f"**Valheim players online: {count}/{maximum}**"
-                )
+                await ctx.send(f"**Valheim players online: {count}/{maximum}**")
 
         except Exception:
             logger.exception("Failed to query Valheim player count")

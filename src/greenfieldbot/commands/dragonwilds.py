@@ -1,4 +1,3 @@
-
 import asyncio
 import logging
 
@@ -32,9 +31,7 @@ def setup(bot):
 
     @bot.command(name="dw-up")
     async def dragonwilds_up(ctx):
-        await ctx.send(
-            "Starting the Dragonwilds server... Please bear with me."
-        )
+        await ctx.send("Starting the Dragonwilds server... Please bear with me.")
 
         try:
             service = await asyncio.to_thread(get_compute_service)
@@ -74,9 +71,7 @@ def setup(bot):
 
                 ensure_monitor(ctx.channel.id)
 
-                password = await asyncio.to_thread(
-                    get_dragonwilds_password
-                )
+                password = await asyncio.to_thread(get_dragonwilds_password)
 
                 await ctx.send(
                     "The Dragonwilds VM is already running.\n"
@@ -121,9 +116,7 @@ def setup(bot):
                     if server_ip:
                         ensure_monitor(ctx.channel.id)
 
-                        password = await asyncio.to_thread(
-                            get_dragonwilds_password
-                        )
+                        password = await asyncio.to_thread(get_dragonwilds_password)
 
                         await ctx.send(
                             "The Dragonwilds VM is running!\n"
@@ -161,9 +154,7 @@ def setup(bot):
 
     @bot.command(name="dw-down")
     async def dragonwilds_down(ctx):
-        await ctx.send(
-            "Checking the Dragonwilds VM before requesting shutdown..."
-        )
+        await ctx.send("Checking the Dragonwilds VM before requesting shutdown...")
 
         try:
             service = await asyncio.to_thread(get_compute_service)
@@ -189,9 +180,7 @@ def setup(bot):
             status = instance.get("status", "UNKNOWN")
 
             if status in ("TERMINATED", "STOPPED"):
-                await ctx.send(
-                    "The Dragonwilds server is already shut down."
-                )
+                await ctx.send("The Dragonwilds server is already shut down.")
                 return
 
             if status != "RUNNING":

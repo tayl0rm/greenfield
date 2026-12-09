@@ -1,4 +1,3 @@
-
 import asyncio
 import logging
 
@@ -117,9 +116,7 @@ class DragonwildsMonitor:
                         view=view,
                     )
                 except discord.HTTPException:
-                    logger.warning(
-                        "Could not update the active Dragonwilds prompt."
-                    )
+                    logger.warning("Could not update the active Dragonwilds prompt.")
 
             self._current_view = None
 
@@ -165,8 +162,7 @@ class DragonwildsMonitor:
 
                 if instance.get("status") != "RUNNING":
                     logger.info(
-                        "Dragonwilds VM is no longer running; "
-                        "ending usage monitoring."
+                        "Dragonwilds VM is no longer running; ending usage monitoring."
                     )
                     return
 
@@ -218,8 +214,7 @@ class DragonwildsMonitor:
                     )
                 else:
                     logger.warning(
-                        "Dragonwilds prompt ended unexpectedly; "
-                        "leaving the VM running."
+                        "Dragonwilds prompt ended unexpectedly; leaving the VM running."
                     )
                     continue
 
@@ -228,18 +223,14 @@ class DragonwildsMonitor:
                     view=None,
                 )
 
-                logger.info(
-                    "Dragonwilds check-in completed; VM remains running."
-                )
+                logger.info("Dragonwilds check-in completed; VM remains running.")
 
         except asyncio.CancelledError:
             logger.info("Dragonwilds monitor task cancelled.")
             raise
 
         except Exception:
-            logger.exception(
-                "Unexpected error in the Dragonwilds usage monitor."
-            )
+            logger.exception("Unexpected error in the Dragonwilds usage monitor.")
 
             try:
                 channel = await self._get_channel()
@@ -249,6 +240,4 @@ class DragonwildsMonitor:
                     "Please check the bot logs."
                 )
             except Exception:
-                logger.exception(
-                    "Could not notify Discord about the monitor error."
-                )
+                logger.exception("Could not notify Discord about the monitor error.")

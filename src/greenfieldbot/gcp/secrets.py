@@ -1,4 +1,3 @@
-
 from google.cloud import secretmanager
 
 from greenfieldbot.config import Config
@@ -14,14 +13,10 @@ def get_secret(secret_name: str) -> str:
     client = get_secret_manager_client()
 
     resource_name = (
-        f"projects/{Config.gcp_project}"
-        f"/secrets/{secret_name}"
-        f"/versions/latest"
+        f"projects/{Config.gcp_project}/secrets/{secret_name}/versions/latest"
     )
 
-    response = client.access_secret_version(
-        request={"name": resource_name}
-    )
+    response = client.access_secret_version(request={"name": resource_name})
 
     return response.payload.data.decode("UTF-8")
 

@@ -12,6 +12,7 @@ dependencies = [
     "google-cloud-compute",
     "google-cloud-secret-manager",
     "python-a2s>=1.4.2,<2",
+    "ruff>=0.17.6",
 ]
 
 [dependency-groups]
